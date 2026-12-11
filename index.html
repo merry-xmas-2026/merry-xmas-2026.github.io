@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2019">
+<title>Christmas Fellowship 초대장</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merry Christmas, 초대합니다">
+<meta property="og:description" content="12월 19일 토요일 오후 4시, 같이 모여요.">
+<meta property="og:image" content="https://merry-xmas-2026.github.io/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<!--
+  [편집 가이드]
+  - 사람 이름: 링크 뒤에 ?name=이름 (maker.html 에서 쉽게 만들 수 있어요)
+  - 문구는 아래 body 안에서 바로 수정하세요.
+  - 연락처/지도: 맨 아래 script 의 CONFIG 에 적으면 자동으로 나타납니다.
+-->
+<style>
+  :root {
+    --night: #0B2019;
+    --green: #0E2E25;
+    --green-soft: #17453A;
+    --gold: #E9C77E;
+    --gold-soft: #F3DFAE;
+    --cream: #FFF6E4;
+    --berry: #B8362A;
+    --snow: #EEF4F2;
+    --ink: #1B1A14;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+    --sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--night);
+    color: var(--cream);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    word-break: keep-all;
+  }
+  .page {
+    position: relative;
+    max-width: 430px;
+    margin: 0 auto;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 30% at 50% 0%, rgba(233, 199, 126, .10) 0%, rgba(233, 199, 126, 0) 70%),
+      linear-gradient(180deg, var(--night) 0%, var(--green) 45%, var(--green-soft) 100%);
+  }
+
+  /* snow: decorative, fixed to the page */
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .snow i {
+    position: absolute; top: -12px; border-radius: 50%;
+    background: var(--snow); opacity: .7;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(16px, 2400px, 0); }
+  }
+  section, header, footer { position: relative; z-index: 1; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 64px 28px 12px; }
+  .year-r {
+    margin-top: 10px; text-align: right; font-family: var(--serif); font-weight: 500;
+    font-size: 15px; letter-spacing: .14em; color: var(--gold-soft);
+  }
+  .year {
+    font-family: var(--serif); font-weight: 500; font-size: 15px;
+    letter-spacing: .18em; color: var(--gold-soft); opacity: .9;
+  }
+  .rule { width: 36px; height: 1px; background: var(--gold); margin: 18px 0 22px; opacity: .8; }
+  .title {
+    font-family: var(--serif); font-weight: 900;
+    font-size: clamp(46px, 13.6vw, 58px); line-height: 1.04; letter-spacing: -0.03em;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(233, 199, 126, .22);
+  }
+  .subtitle {
+    margin-top: 14px; font-family: var(--serif); font-weight: 500;
+    font-size: 17px; letter-spacing: .12em; color: var(--cream); opacity: .9;
+  }
+
+  /* ---------- greeting ---------- */
+  .greet { padding: 40px 28px 6px; }
+  .to {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 24px; line-height: 1.5; letter-spacing: -0.02em;
+  }
+  .to .name { color: var(--gold); }
+  .lead {
+    margin-top: 16px; font-size: 15.5px; line-height: 1.9;
+    color: rgba(255, 246, 228, .84);
+  }
+
+  /* ---------- info card ---------- */
+  .info-wrap { position: relative; padding: 38px 24px 0; }
+  .seal {
+    position: absolute; z-index: 3; top: 20px; right: 40px;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #D9503F 0%, var(--berry) 60%, #8E2319 100%);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+    display: grid; place-items: center;
+  }
+  .seal svg { width: 22px; height: 22px; }
+  .card {
+    position: relative;
+    background: var(--cream); color: var(--ink);
+    border-radius: 18px; padding: 12px 24px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, .4);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 7px;
+    border: 1px solid rgba(184, 54, 42, .32); border-radius: 12px; pointer-events: none;
+  }
+  .row {
+    display: grid; grid-template-columns: 56px 1fr; gap: 14px;
+    padding: 16px 0; border-bottom: 1px solid rgba(184, 54, 42, .16); align-items: baseline;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row span { font-size: 13px; font-weight: 700; color: var(--berry); }
+  .row b { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+  .row small { display: block; margin-top: 2px; font-family: var(--sans); font-size: 13px; font-weight: 500; color: rgba(27, 26, 20, .62); }
+
+  /* ---------- program ---------- */
+  .program { padding: 56px 28px 0; }
+  .sec-title {
+    font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: -0.02em;
+    color: var(--gold);
+  }
+  .sec-sub { margin-top: 6px; font-size: 14px; color: rgba(255, 246, 228, .66); }
+
+  .block { margin-top: 28px; }
+  .block h3 {
+    font-family: var(--serif); font-weight: 700; font-size: 16px; color: var(--cream);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .block h3 em { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--gold-soft); opacity: .85; }
+
+  .tl { list-style: none; margin-top: 12px; position: relative; padding-left: 26px; }
+  .tl::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px;
+    background: linear-gradient(180deg, rgba(233, 199, 126, .15), rgba(233, 199, 126, .6), rgba(233, 199, 126, .15));
+  }
+  .tl li { position: relative; padding: 11px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .tl li::before {
+    content: ""; position: absolute; left: -26px; top: 19px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--night); border: 1.5px solid var(--gold);
+  }
+  .tl li b { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .tl li span { font-size: 14px; color: var(--gold-soft); text-align: right; }
+  .tl li.time b { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--gold); min-width: 52px; }
+  .tl li.time span { color: var(--cream); font-size: 16px; font-family: var(--serif); font-weight: 700; flex: 1; text-align: left; margin-left: 4px; }
+
+  .main-list { counter-reset: n; }
+  .main-list li::before { background: var(--gold); border-color: var(--gold); }
+  .main-list li b::before {
+    counter-increment: n; content: counter(n); display: inline-block; width: 22px;
+    font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--gold); opacity: .9; vertical-align: 1px;
+  }
+
+  /* ---------- closing + village ---------- */
+  .closing { padding: 64px 28px 0; text-align: center; }
+  .closing p { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.85; color: var(--cream); }
+  .closing .verse { margin-top: 14px; font-family: var(--sans); font-size: 13px; color: rgba(255, 246, 228, .6); line-height: 1.7; }
+
+  .village { position: relative; z-index: 1; margin-top: 40px; height: 210px; }
+  .village svg { display: block; width: 100%; height: 100%; }
+  .window { animation: glow 4s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { opacity: .88; } 50% { opacity: 1; } }
+
+  .foot {
+    position: relative; z-index: 1; background: #0A1F19; text-align: center;
+    padding: 18px 28px 34px; font-size: 14px; line-height: 1.8; color: rgba(255, 246, 228, .85);
+  }
+  .foot a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .foot .sep { display: inline-block; width: 10px; }
+  .foot[hidden] { display: none; }
+  .foot-pad { background: #0A1F19; height: 24px; position: relative; z-index: 1; }
+
+  /* entrance: one quiet moment for the card */
+  .card { animation: rise 1s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .window { animation: none; }
+    .snow { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <h1 class="title">Merry<br>Christmas</h1>
+    <p class="year-r">2026 Christmas</p>
+  </header>
+
+  <section class="greet">
+    <p class="to"><span class="name" id="who">여러분</span>,<br>12월 19일 토요일,<br>크리스마스 교제에<br>진심으로 초대합니다.</p>
+  </section>
+
+  <section class="info-wrap" aria-label="모임 정보">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path fill="#FFF6E4" d="M12 2.5l2.7 6.2 6.8.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.5 1.6-6.7-5.2-4.5 6.8-.6z"/></svg>
+    </div>
+    <div class="card">
+      <div class="row"><span>일시</span><b>2026년 12월 19일 토요일<small>오후 4시</small></b></div>
+      <div class="row"><span>장소</span><b>마가실<small>Navigator building</small></b></div>
+      <div class="row"><span>모임</span><b>Christmas Fellowship</b></div>
+    </div>
+  </section>
+
+  <section class="program" aria-label="순서">
+    <h2 class="sec-title">이날의 순서</h2>
+    
+
+    <div class="block">
+      <h3>Tea Time <em>퓨어베슬 · Navigator building</em></h3>
+      <ul class="tl">
+        <li class="time"><b>4:00</b><span>퓨어베슬에서 티 타임</span></li>
+        <li class="time"><b>4:20</b><span>마가실로 이동</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>Christmas Meeting <em>마가실</em></h3>
+      <ul class="tl main-list">
+        <li><b>찬양</b><span></span></li>
+        <li><b>사회 및 기도</b><span></span></li>
+        <li><b>성탄 율동</b><span></span></li>
+        <li><b>형제들 스킷</b><span></span></li>
+        <li><b>형제들 송</b><span></span></li>
+        <li><b>자매 스킷</b><span></span></li>
+        <li><b>메시지</b><span></span></li>
+        <li><b>그레이스 기프트</b><span></span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>Dinner Fellowship <em>퓨어베슬</em></h3>
+      <ul class="tl">
+        <li><b>같이 저녁 먹어요</b><span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p>그날 만나요!</p>
+  </section>
+
+  <div class="village" aria-hidden="true">
+    <svg id="village" viewBox="0 0 390 210" preserveAspectRatio="xMidYMax slice"></svg>
+  </div>
+
+  <footer class="foot" id="foot" hidden></footer>
+  <div class="foot-pad" id="footpad"></div>
+</main>
+
+<script>
+  /* ===== 여기만 고치면 연락처/지도가 나타납니다 (비워두면 숨김) ===== */
+  var CONFIG = {
+    contact: '',      // 예) '제니쉬 010-0000-0000'
+    mapUrl: '',       // 예) 네이버/카카오 지도 링크
+    mapLabel: '길 찾기'
+  };
+
+  // 이름: ?name=이름
+  function renderName(raw) {
+    var n = (raw || '').trim().slice(0, 20);
+    var suffix = /[가-힣]$/.test(n) ? '님' : '';
+    document.getElementById('who').textContent = n ? n + suffix : '여러분';
+    document.title = n ? n + suffix + ', 초대합니다' : 'Merry Christmas, 초대합니다';
+  }
+  window.renderName = renderName;
+  renderName(new URLSearchParams(window.location.search).get('name'));
+
+  (function footer() {
+    var f = document.getElementById('foot'), parts = [];
+    if (CONFIG.contact) parts.push('문의 ' + CONFIG.contact.replace(/</g, '&lt;'));
+    if (CONFIG.mapUrl) parts.push('<a href="' + CONFIG.mapUrl + '" target="_blank" rel="noopener">' + CONFIG.mapLabel + '</a>');
+    if (parts.length) { f.innerHTML = parts.join('<span class="sep"></span>'); f.hidden = false; document.getElementById('footpad').style.display = 'none'; }
+  })();
+
+  var NS = 'http://www.w3.org/2000/svg';
+  (function village() {
+    var svg = document.getElementById('village');
+    function add(tag, attrs, cls) {
+      var el = document.createElementNS(NS, tag);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      if (cls) el.setAttribute('class', cls);
+      svg.appendChild(el); return el;
+    }
+    function pts(l) { return l.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+    function pine(x, baseY, h, fill) {
+      var w = h * 0.5, t = baseY - h;
+      add('polygon', { fill: fill, points: pts([[x, t], [x + w * .34, t + h * .36], [x + w * .2, t + h * .36], [x + w * .5, t + h * .7], [x - w * .5, t + h * .7], [x - w * .2, t + h * .36], [x - w * .34, t + h * .36]]) });
+      add('rect', { x: (x - 3).toFixed(1), y: (baseY - h * .12).toFixed(1), width: 6, height: (h * .12).toFixed(1), fill: fill });
+    }
+    function house(x, baseY, w, h, body, door) {
+      var roofH = w * .42, top = baseY - h;
+      add('polygon', { fill: '#0A1F19', points: pts([[x - 6, top + 2], [x + w / 2, top - roofH], [x + w + 6, top + 2]]) });
+      add('polygon', { fill: '#EEF4F2', points: pts([[x - 6, top + 2], [x + w / 2, top - roofH], [x + w / 2 + 6, top - roofH + 8], [x + w * .2, top - 2]]) });
+      add('rect', { x: x, y: top, width: w, height: h, fill: body });
+      add('rect', { x: x + w * .16, y: top + h * .22, width: w * .22, height: w * .22, fill: '#FFB547' }, 'window');
+      add('rect', { x: x + w * .62, y: top + h * .22, width: w * .22, height: w * .22, fill: '#FFB547' }, 'window');
+      add('rect', { x: x + w * .42, y: baseY - h * .42, width: w * .16, height: h * .42, fill: door });
+    }
+    add('path', { d: 'M0 120 Q100 92 200 116 T390 108 V210 H0Z', fill: '#15392F' });
+    pine(18, 140, 60, '#103027'); pine(352, 142, 66, '#103027'); pine(372, 150, 46, '#103027');
+    house(40, 150, 46, 30, '#1B4A3E', '#B8362A'); house(292, 150, 44, 28, '#1B4A3E', '#E9C77E');
+    house(94, 168, 60, 38, '#0C2A22', '#B8362A'); house(170, 166, 54, 34, '#0C2A22', '#E9C77E'); house(236, 170, 58, 36, '#0C2A22', '#B8362A');
+    add('path', { d: 'M0 176 Q120 164 230 178 T390 172 V210 H0Z', fill: '#E7EFF2' });
+    pine(26, 196, 96, '#0A1F19'); pine(360, 198, 102, '#0A1F19'); pine(140, 200, 50, '#0A1F19');
+  })();
+
+  (function snow() {
+    var box = document.getElementById('snow');
+    for (var i = 0; i < 34; i++) {
+      var f = document.createElement('i'), s = 2 + Math.random() * 4;
+      f.style.width = s + 'px'; f.style.height = s + 'px';
+      f.style.left = (Math.random() * 100).toFixed(1) + '%';
+      f.style.animationDuration = (16 + Math.random() * 16).toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random() * 30).toFixed(1) + 's';
+      f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      box.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
