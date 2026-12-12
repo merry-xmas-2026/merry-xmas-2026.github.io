@@ -205,7 +205,7 @@
   </header>
 
   <section class="greet">
-    <p class="to"><span class="name" id="who">여러분</span>,<br>12월 19일 토요일,<br>크리스마스 교제에<br>진심으로 초대합니다.</p>
+    <p class="to">12월 19일 토요일<br>크리스마스 교제에<br><span class="name" id="who">당신</span>을<br>초대합니다.</p>
   </section>
 
   <section class="info-wrap" aria-label="모임 정보">
@@ -277,7 +277,7 @@
   function renderName(raw) {
     var n = (raw || '').trim().slice(0, 20);
     var suffix = /[가-힣]$/.test(n) ? '님' : '';
-    document.getElementById('who').textContent = n ? n + suffix : '여러분';
+    document.getElementById('who').textContent = n ? n + '님' : '당신';
     document.title = n ? n + suffix + ', 초대합니다' : 'Merry Christmas, 초대합니다';
   }
   window.renderName = renderName;
